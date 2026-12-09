@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PT. Drupadi Wijaya Kusuma — From Nature, Powering Industries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN TOKENS & THEME VARIABLES (Mempertahankan Estetika Asli Drupadi)
+   ========================================================================== */
+:root {
+  --bg: #ffffff;
+  --bg2: #f5f7f5;
+  --tx: #10231a;
+  --mu: #55645c;
+  --g: #14532d;
+  --g2: #2f8f2f;
+  --b: #0b5fa5;
+  --ln: #dfe6e1;
+  --card: #ffffff;
+  --ft: #0f4d33;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --shadow: 0 12px 30px rgba(16, 35, 26, 0.06);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1511;
+    --bg2: #131d18;
+    --tx: #eaf2ed;
+    --mu: #9db0a5;
+    --g: #5fc58a;
+    --g2: #6fd06f;
+    --b: #5aa9e6;
+    --ln: #24332b;
+    --card: #16221c;
+    --ft: #0a2a1c;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0d1511;
+  --bg2: #131d18;
+  --tx: #eaf2ed;
+  --mu: #9db0a5;
+  --g: #5fc58a;
+  --g2: #6fd06f;
+  --b: #5aa9e6;
+  --ln: #24332b;
+  --card: #16221c;
+  --ft: #0a2a1c;
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  scroll-padding-top: 76px;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 400 15px/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  transition: background 0.2s, color 0.2s;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--b);
+  outline-offset: 2px;
+}
+
+.w {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--ln);
+  backdrop-filter: blur(8px);
+}
+
+header .w {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+  gap: 16px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+nav a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--mu);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+nav a:hover {
+  color: var(--tx);
+}
+
+nav a.on {
+  color: var(--tx);
+  border-color: var(--g2);
+  font-weight: 700;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--g);
+  line-height: 1;
+}
+
+.logo small {
+  display: block;
+  font: 600 7px/1.2 inherit;
+  letter-spacing: 0.04em;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-btn {
+  background: var(--bg2);
+  border: 1px solid var(--ln);
+  color: var(--tx);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.admin-top-bar {
+  display: none;
+  background: var(--ft);
+  color: #fff;
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.admin-top-bar.active {
+  display: block;
+}
+
+.admin-top-bar .w {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-bar-btn {
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.admin-bar-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.admin-bar-btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* ==========================================================================
+   BUTTONS & TYPOGRAPHY
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 99px;
+  background: var(--g);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  border: 2px solid var(--g);
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s, background 0.2s;
+  font-family: inherit;
+}
+
+.btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn.o {
+  background: transparent;
+  color: var(--g);
+}
+
+.btn.b-btn {
+  background: var(--b);
+  border-color: var(--b);
+  color: #fff;
+}
+
+.btn.sm {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.btn.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+[data-theme="dark"] .btn:not(.o):not(.danger),
+:root:not([data-theme="light"]) .btn:not(.o):not(.danger) {
+  color: #06210f;
+}
+
+.btn.o {
+  color: var(--g) !important;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.18;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(32px, 4.8vw, 52px);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+}
+
+.g { color: var(--g); }
+.b { color: var(--b); }
+.mu { color: var(--mu); }
+
+/* ==========================================================================
+   SECTIONS & LAYOUTS
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.shape {
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  aspect-ratio: 1.45;
+  background: linear-gradient(#9cc4e4, #e8f1f7 55%, #cfd8d4);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 16px 16px 0;
+}
+
+.shape svg, .shape img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.chk {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.chk li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 9px 0;
+  font-size: 14px;
+}
+
+.chk li:before {
+  content: "✓";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--g);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-top: 1px;
+}
+
+.cen {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+
+.sec {
+  padding: 60px 0;
+}
+
+.alt {
+  background: var(--bg2);
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  border-color: var(--g2);
+}
+
+.card h3 {
+  font-size: 18px;
+}
+
+.ph {
+  height: 165px;
+  border-radius: 12px;
+  margin-top: 16px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--g);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.ic svg {
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ind {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+
+.ind div {
+  padding: 18px 8px;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+}
+
+.ind svg {
+  width: 34px;
+  height: 34px;
+  stroke: var(--g);
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.band {
+  background: linear-gradient(100deg, var(--g), var(--b));
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, 98% 100%, 2% 100%);
+  padding: 38px 0;
+}
+
+.band .w {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  gap: 16px;
+}
+
+.band b {
+  display: block;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   PRODUCT BAG & CATALOG CARDS
+   ========================================================================== */
+.bag {
+  width: 230px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px 14px 24px;
+  text-align: center;
+  color: #10231a;
+  box-shadow: 0 25px 50px rgba(0, 60, 40, 0.22);
+  position: relative;
+  border-left: 14px solid var(--g2);
+  border-right: 14px solid var(--b);
+}
+
+.bag b {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--g);
+  margin: 6px 0 0;
+}
+
+.bag i {
+  display: block;
+  width: 90px;
+  height: 50px;
+  margin: 12px auto;
+  background: #444;
+  clip-path: polygon(0 100%, 25% 30%, 50% 0, 78% 35%, 100% 100%);
+}
+
+.bag em {
+  font: 700 11px/1 inherit;
+  font-style: normal;
+  color: var(--b);
+}
+
+.stage {
+  background: radial-gradient(ellipse at 50% 30%, rgba(255,255,255,0.9), rgba(219,233,239,0.55) 70%);
+  border: 1px solid var(--ln);
+  border-radius: 20px;
+  padding: 40px 24px;
+  margin-bottom: 32px;
+}
+
+[data-theme="dark"] .stage {
+  background: radial-gradient(ellipse at 50% 30%, #1c2c24, #121c17 70%);
+}
+
+.product-img-box {
+  width: 100%;
+  max-width: 340px;
+  height: 270px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.list2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.list2 .card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+}
+
+.list2 .ic {
+  margin: 0;
+  flex: none;
+  background: var(--b);
+}
+
+.list2 h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+}
+
+.list2 p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mu);
+}
+
+/* ==========================================================================
+   BERITA (NEWS) CARDS & BADGES
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(47, 143, 47, 0.14);
+  color: var(--g);
+  margin-bottom: 8px;
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.news-thumb {
+  height: 190px;
+  background: linear-gradient(135deg, var(--g), var(--b));
+  position: relative;
+  overflow: hidden;
+}
+
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.news-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-meta {
+  font-size: 12px;
+  color: var(--mu);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.news-excerpt {
+  font-size: 14px;
+  color: var(--mu);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--tx);
+}
+
+.input, .textarea, .select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--ln);
+  background: var(--bg);
+  color: var(--tx);
+  font: 400 14px/1.5 "Plus Jakarta Sans", system-ui, sans-serif;
+  transition: border-color 0.2s;
+}
+
+.input:focus, .textarea:focus, .select:focus {
+  outline: none;
+  border-color: var(--g2);
+}
+
+.textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+/* ==========================================================================
+   MODALS & TOAST NOTIFICATION
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 22, 16, 0.68);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  position: relative;
+  animation: popIn 0.2s ease-out;
+}
+
+.modal-box.wide {
+  max-width: 780px;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--ln);
+  background: var(--bg2);
+  color: var(--tx);
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  background: var(--g);
+  color: #fff;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.err {
+  background: var(--danger);
+}
+
+/* ==========================================================================
+   ADMIN DASHBOARD CMS STYLING
+   ========================================================================== */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 24px;
+  padding: 32px 0 64px;
+  min-height: 75vh;
+}
+
+.admin-sidebar {
+  background: var(--card);
+  border: 1px solid var(--ln);
+  border-radius: 16px;
+  padding: 18px;
+  height: fit-content;
+  position: sticky;
+  top: 88px;
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--tx);
+  font: 600 13.5px/1.4 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.admin-nav-btn:hover {
+  background: var(--bg2);
+}
+
+.admin-nav-btn.active {
+  background: var(--g);
+  color: #fff;
+}
+
+.admin-panel {
+  display: none;
+}
+
+.admin-panel.active {
+  display: block;
+}
+
+.media-preview-box {
+  border: 1px dashed var(--ln);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--bg2);
+  margin-top: 8px;
+}
+
+.media-preview-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: #cfd8d4;
+}
+
+.admin-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  background: var(--bg);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.admin-item-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--bg2);
+  flex: none;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+footer {
+  background: var(--bg2);
+  margin-top: 0;
+  border-top: 1px solid var(--ln);
+}
+
+.fg {
+  display: grid;
+  grid-template-columns: 1.3fr 3fr;
+}
+
+.fl {
+  background: var(--ft);
+  color: #fff;
+  padding: 36px 24px;
+  font-size: 13px;
+}
+
+.fr {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 36px 24px;
+  font-size: 13px;
+}
+
+.fr b {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.fr a, .fr span {
+  display: block;
+  color: var(--mu);
+  margin: 5px 0;
+}
+
+.fr a:hover {
+  color: var(--g);
+}
+
+.cp {
+  font-size: 12px;
+  color: var(--mu);
+  padding: 14px 24px;
+  border-top: 1px solid var(--ln);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.view {
+  display: none;
+}
+
+.view.on {
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .hero, .split, .grid3, .fg, .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .admin-nav-btn {
+    width: auto;
+    margin-bottom: 0;
+  }
+  .ind {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .list2 {
+    grid-template-columns: 1fr;
+  }
+  .band .w {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fr {
+    grid-template-columns: 1fr 1fr;
+  }
+  .shape {
+    aspect-ratio: 1.25;
+    clip-path: none;
+    border-radius: 16px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  header .w {
+    height: auto;
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG ICON SYMBOLS -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></symbol>
+    <symbol id="fac" viewBox="0 0 24 24"><path d="M3 20V9l6 4V9l6 4V5h6v15zM8 20v-3M13 20v-3"/></symbol>
+    <symbol id="glb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="bld" viewBox="0 0 24 24"><path d="M5 21V4h9v17M14 9h5v12M8 8h3M8 12h3M8 16h3M3 21h18"/></symbol>
+    <symbol id="brg" viewBox="0 0 24 24"><path d="M3 18h18M5 18V8M19 18V8M5 12c4 0 5-4 7-4s3 4 7 4M8 12v6M16 12v6"/></symbol>
+    <symbol id="hsl" viewBox="0 0 24 24"><path d="M4 20l5-16M20 20l-5-16M12 6v3M12 12v3M12 18v2"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="M3 15l2-6h14l2 6v4h-3v-2H6v2H3zM6 15h.01M18 15h.01"/></symbol>
+    <symbol id="shp" viewBox="0 0 24 24"><path d="M3 15l2 5h14l2-5zM12 15V6l5 5h-5M12 3v3"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  </defs>
+</svg>
+
+<!-- Admin Top Bar (Hanya tampil setelah login admin berhasil) -->
+<div class="admin-top-bar" id="adminTopBar">
+  <div class="w">
+    <div style="display:flex;align-items:center;gap:8px;font-weight:600">
+      <span>🛡️ Mode Administrator Aktif</span>
+      <span style="opacity:0.75;font-weight:400">(admin@drupadi.com)</span>
+    </div>
+    <div class="admin-top-bar-actions">
+      <a href="#admin" class="admin-bar-btn">Dashboard CMS</a>
+      <a href="#beranda" class="admin-bar-btn">Lihat Web Publik</a>
+      <button type="button" class="admin-bar-btn danger" onclick="logoutAdmin()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     HEADER NAVIGATION
+     ========================================================================== -->
+<header>
+  <div class="w">
+    <a href="#beranda" class="logo" aria-label="Drupadi">
+      <svg width="44" height="30" viewBox="0 0 44 30">
+        <path d="M0 28L16 8l8 10 6-8 14 18z" fill="#2f8f2f"/>
+        <path d="M10 28L24 14l20 14z" fill="#0b5fa5" opacity=".85"/>
+      </svg>
+      <span>Drupadi<small>PT. DRUPADI WIJAYA KUSUMA</small></span>
+    </a>
+
+    <nav id="nav" aria-label="Menu utama">
+      <a href="#beranda" data-v="beranda">Beranda</a>
+      <a href="#tentang" data-v="tentang">Tentang Kami</a>
+      <a href="#produk" data-v="produk">Produk</a>
+      <a href="#aplikasi" data-v="aplikasi">Aplikasi Industri</a>
+      <a href="#keberlanjutan" data-v="keberlanjutan">Keberlanjutan</a>
+      <a href="#berita" data-v="berita">Berita</a>
+      <a href="#kontak" data-v="kontak">Kontak</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="theme-btn" id="themeToggle" title="Ganti Tema Terang/Gelap" aria-label="Ganti Tema">🌓</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ========================================================================
+       1. HALAMAN BERANDA
+       ======================================================================== -->
+  <section class="view" id="v-beranda">
+    <div class="w hero">
+      <div>
+        <p class="g" style="font-weight:700;margin:0 0 8px" id="pub-hero-tag">Dari alam, untuk industri</p>
+        <h1 id="pub-hero-title">From Nature,<br><span class="g">Powering</span> <span class="b">Industries</span></h1>
+        <p style="font-weight:700;font-size:18px;line-height:1.4" id="pub-hero-sub">Penyedia bahan baku mineral basalt untuk kebutuhan industri nasional dan global.</p>
+        <p class="mu" id="pub-hero-desc">PT. Drupadi Wijaya Kusuma menyediakan pasir dan tepung basalt sebagai bahan baku mineral yang dapat diolah dan dikembangkan oleh berbagai sektor industri menjadi produk bernilai tambah.</p>
+        <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+          <a class="btn" href="#produk">Jelajahi Produk Kami</a>
+          <a class="btn o" href="#kontak">Hubungi Kami</a>
+        </p>
+      </div>
+      <div class="shape" id="pub-hero-media" role="img" aria-label="Tumpukan basalt dan conveyor tambang">
+        <!-- Diisi oleh JS (SVG Default atau Foto Upload Admin) -->
+      </div>
+    </div>
+
+    <!-- 3 Pilar -->
+    <div class="sec alt">
+      <div class="w">
+        <div class="cen">
+          <h2>Tiga Pilar untuk Masa Depan yang <span class="b">Berkelanjutan</span></h2>
+          <p class="mu">Komitmen kami dalam mengelola sumber daya mineral basalt secara bertanggung jawab untuk mendukung kemajuan industri dan kelestarian lingkungan.</p>
+        </div>
+        <div class="grid3">
+          <div class="card">
+            <div class="ic"><svg><use href="#leaf"/></svg></div>
+            <h3>Nature’s Strength</h3>
+            <p class="mu">Kekuatan alam sebagai sumber daya mineral yang memiliki potensi besar untuk dikembangkan.</p>
+            <div class="ph" id="pub-pilar1-media" style="background:linear-gradient(#a9d0ee 0 35%,#4f8a4a 35% 70%,#2f6b36 70%)"></div>
+          </div>
+          <div class="card">
+            <div class="ic"><svg><use href="#fac"/></svg></div>
+            <h3>Industrial Possibilities</h3>
+            <p class="mu">Mengubah sumber daya alam menjadi bahan baku yang dapat mendukung berbagai kebutuhan dan inovasi industri.</p>
+            <div class="ph" id="pub-pilar2-media" style="background:linear-gradient(135deg,#b9a56a,#6b5d3a)"></div>
+          </div>
+          <div class="card">
+            <div class="ic" style="background:var(--b)"><svg><use href="#glb"/></svg></div>
+            <h3>Sustainable Growth</h3>
+            <p class="mu">Mendorong pertumbuhan industri melalui pemanfaatan sumber daya mineral secara bertanggung jawab.</p>
+            <div class="ph" id="pub-pilar3-media" style="background:linear-gradient(#9fd0e8 0 40%,#3b7fa8 40% 60%,#3f7a3f 60%)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solusi Mineral -->
+    <div class="sec">
+      <div class="w">
+        <div class="cen">
+          <h2>Solusi Mineral untuk <span class="b">Berbagai Industri</span></h2>
+          <p class="mu">Basalt dari alam Indonesia, diolah menjadi bahan baku berkualitas tinggi untuk mendukung berbagai sektor strategis.</p>
+        </div>
+        <div class="ind">
+          <div><svg><use href="#bld"/></svg>Konstruksi</div>
+          <div><svg><use href="#brg"/></svg>Infrastruktur</div>
+          <div><svg><use href="#fac"/></svg>Beton &amp; Precast</div>
+          <div><svg><use href="#hsl"/></svg>Aspal &amp; Jalan</div>
+          <div><svg><use href="#leaf"/></svg>Pertanian</div>
+          <div><svg><use href="#gear"/></svg>Industri Lainnya</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tentang Kami Singkat -->
+    <div class="sec alt">
+      <div class="w split">
+        <div class="shape" id="pub-home-about-media" style="clip-path:none;border-radius:16px;background:linear-gradient(#b8c4cc,#6e7a7c)"></div>
+        <div>
+          <p class="g" style="font-weight:700;margin:0 0 6px">Tentang kami</p>
+          <h2>Menghubungkan <span class="g">Alam</span> Dengan <span class="b">Industri</span></h2>
+          <p class="mu" id="pub-home-about-desc">PT. Drupadi Wijaya Kusuma berkomitmen menjadi mitra terpercaya dalam penyediaan bahan baku mineral basalt yang berkualitas tinggi, konsisten, dan berkelanjutan.</p>
+          <ul class="chk">
+            <li>Sumber daya alam melimpah dan berkualitas</li>
+            <li>Proses produksi modern dan ramah lingkungan</li>
+            <li>Mendukung industri nasional &amp; global</li>
+          </ul>
+          <a class="btn" href="#tentang" style="margin-top:8px">Selengkapnya Tentang Kami</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Berita Terbaru Preview di Beranda -->
+    <div class="sec">
+      <div class="w">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:28px">
+          <div>
+            <p class="g" style="font-weight:700;margin:0 0 6px">Kabar &amp; Wawasan</p>
+            <h2 style="margin:0">Berita <span class="b">Terbaru</span></h2>
+          </div>
+          <a href="#berita" class="btn o sm">Lihat Semua Berita →</a>
+        </div>
+        <div class="grid3" id="home-news-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       2. HALAMAN TENTANG KAMI
+       ======================================================================== -->
+  <section class="view" id="v-tentang">
+    <div class="w hero">
+      <div>
+        <p class="g" style="font-weight:700;margin:0 0 6px">Tentang kami</p>
+        <h1>About <span class="g">Us</span></h1>
+        <p class="mu" id="pub-about-intro">PT. Drupadi Wijaya Kusuma berkomitmen menjadi mitra terpercaya dalam penyediaan bahan baku mineral basalt yang berkualitas tinggi, konsisten, dan berkelanjutan.</p>
+        <ul class="chk">
+          <li>Sumber daya alam melimpah dan berkualitas</li>
+          <li>Proses produksi modern dan ramah lingkungan</li>
+          <li>Mendukung industri nasional &amp; global</li>
+          <li>Berpengalaman dan terpercaya</li>
+        </ul>
+        <a class="btn" href="#kontak">Hubungi Kami</a>
+      </div>
+      <div class="shape" id="pub-prod-area-media" role="img" aria-label="Area produksi basalt"></div>
+    </div>
+
+    <div class="sec">
+      <div class="w split">
+        <div style="display:grid;gap:14px">
+          <div class="ph" id="pub-about-sub-media" style="height:240px;background:linear-gradient(135deg,#c9a98a,#6b4e3a);margin:0"></div>
+          <div class="card" style="background:var(--b);color:#fff;border:0;width:220px">
+            <b style="font-size:36px;line-height:1" id="pub-stat-trust-card">680</b><br>Business Trust Us
+          </div>
+        </div>
+        <div>
+          <p class="g" style="font-weight:700;margin:0 0 6px">Profil Perusahaan</p>
+          <h2 id="pub-about-headline">Kami Konsultan &amp; Penyedia Material Berdedikasi untuk Kesuksesan Anda</h2>
+          <p class="mu" id="pub-about-body">Kami menyediakan solusi material mineral dan konsultasi strategis untuk membantu bisnis Anda tumbuh, berkembang, dan mencapai hasil yang berkelanjutan.</p>
+          <blockquote style="margin:16px 0;padding-left:16px;border-left:3px solid var(--g);color:var(--mu);font-style:italic" id="pub-about-quote">
+            “Kami percaya setiap tantangan adalah peluang untuk bertumbuh, dan setiap strategi yang tepat adalah langkah menuju kesuksesan.”
+          </blockquote>
+          <p><b id="pub-exp-title">15+ Tahun Pengalaman</b><br><span class="mu">Lebih dari 15 tahun memberikan solusi terbaik bagi berbagai industri.</span></p>
+          <a class="btn" href="#kontak">Pelajari Lebih Lanjut</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec alt">
+      <div class="w">
+        <div class="cen">
+          <p class="g" style="font-weight:700;margin:0 0 6px">Misi kami</p>
+          <h2>Temukan Prinsip Inti yang Membimbing Kami</h2>
+          <p class="mu">Prinsip-prinsip ini menjadi panduan kami dalam memberikan layanan terbaik serta menciptakan nilai bagi klien dan masyarakat.</p>
+        </div>
+        <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+          <div class="card">
+            <div class="ic"><svg><use href="#glb"/></svg></div>
+            <h3>Visi Kami</h3>
+            <p class="mu" id="pub-visi">Menjadi penyedia material mineral basalt dan konsultan industri terkemuka yang memberikan solusi inovatif dan bernilai tinggi.</p>
+          </div>
+          <div class="card">
+            <div class="ic"><svg><use href="#bolt"/></svg></div>
+            <h3>Misi Kami</h3>
+            <p class="mu" id="pub-misi">Membantu klien mencapai tujuan industri melalui pasokan bahan baku berkualitas, terukur, dan berkelanjutan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="w">
+        <div><b id="stat-1">680</b>Business Trust Us</div>
+        <div><b id="stat-2">1.354</b>Projects Done</div>
+        <div><b id="stat-3">97%</b>Success Rate</div>
+        <div><b id="stat-4">15+</b>Years of Experience</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. HALAMAN PRODUK (KATALOG DINAMIS DARI CMS)
+       ======================================================================== -->
+  <section class="view" id="v-produk">
+    <div class="w" style="padding-top:40px">
+      <div class="cen" style="margin-bottom:28px">
+        <p class="g" style="font-weight:700;margin:0 0 6px">Katalog Produk</p>
+        <h1>DARI ALAM, <span class="b">UNTUK INDUSTRI</span></h1>
+        <p class="mu">Rangkaian produk mineral basalt vulkanik pilihan dengan standar kualitas industri tinggi.</p>
+      </div>
+
+      <!-- Container Produk Dinamis -->
+      <div id="pub-products-container"></div>
+    </div>
+
+    <div class="sec alt">
+      <div class="w">
+        <div class="cen">
+          <h2>Kegunaan Produk dalam Industri</h2>
+          <p class="mu">Kami mensuplai bahan baku mineral berkualitas tinggi untuk berbagai sektor strategis.</p>
+        </div>
+        <div class="list2">
+          <div class="card"><div class="ic"><svg><use href="#fac"/></svg></div><div><h3>Sektor Manufaktur Dasar</h3><p>Bahan baku untuk pengembangan material lanjutan</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#brg"/></svg></div><div><h3>Infrastruktur</h3><p>Agregat, paving, basalt rebar</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#bld"/></svg></div><div><h3>Konstruksi</h3><p>Basalt fiber, mesh, panel struktural</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#gear"/></svg></div><div><h3>Manufaktur</h3><p>Komposit dan material teknik presisi</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#car"/></svg></div><div><h3>Otomotif</h3><p>Komponen komposit ringan &amp; tahan panas</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#shp"/></svg></div><div><h3>Kelautan</h3><p>Material tahan korosi air laut</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#bolt"/></svg></div><div><h3>Energi</h3><p>Material komposit untuk turbin &amp; industri energi</p></div></div>
+          <div class="card"><div class="ic"><svg><use href="#leaf"/></svg></div><div><h3>Pertanian</h3><p>Serbuk mineral remineralisasi dan media tanam</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. HALAMAN APLIKASI INDUSTRI
+       ======================================================================== -->
+  <section class="view" id="v-aplikasi">
+    <div class="w sec">
+      <div class="cen">
+        <p class="g" style="font-weight:700;margin:0 0 6px">Penerapan Material</p>
+        <h1>Aplikasi <span class="b">Industri</span></h1>
+        <p class="mu">Keunggulan fisik dan kimiawi mineral basalt menjadikannya material serbaguna untuk menggantikan bahan konvensional yang kurang ramah lingkungan.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic"><svg><use href="#bld"/></svg></div>
+          <h3>Konstruksi &amp; Beton Mutu Tinggi</h3>
+          <p class="mu">Tepung basalt berfungsi sebagai micro-filler pozzolanik yang meningkatkan kepadatan, kuat tekan, dan ketahanan sulfat pada beton precast maupun siap pakai.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:var(--b)"><svg><use href="#brg"/></svg></div>
+          <h3>Infrastruktur &amp; Campuran Aspal</h3>
+          <p class="mu">Pasir dan agregat basalt memiliki daya lekat bitumen superior serta ketahanan aus tinggi untuk jalan tol, jembatan, dan landasan pacu.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg><use href="#leaf"/></svg></div>
+          <h3>Agrikultur &amp; Remineralisasi Tanah</h3>
+          <p class="mu">Kaya akan silika, magnesium, kalsium, dan unsur hara mikro alami yang dilepaskan secara perlahan untuk menyuburkan tanah pertanian.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:var(--b)"><svg><use href="#gear"/></svg></div>
+          <h3>Serat Basalt (Basalt Fiber)</h3>
+          <p class="mu">Bahan baku peleburan untuk memproduksi serat basalt berkekuatan tarik tinggi sebagai alternatif ramah lingkungan pengganti fiberglass dan baja.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg><use href="#car"/></svg></div>
+          <h3>Otomotif &amp; Komposit</h3>
+          <p class="mu">Digunakan sebagai pengisi fungsional pada kampas rem bebas asbes, panel insulasi termal, serta komponen polimer rekayasa.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:var(--b)"><svg><use href="#shp"/></svg></div>
+          <h3>Kelautan &amp; Perlindungan Korosi</h3>
+          <p class="mu">Ketahanan alami terhadap garam dan bahan kimia menjadikan produk turunan basalt ideal untuk struktur dermaga dan tangki industri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. HALAMAN KEBERLANJUTAN
+       ======================================================================== -->
+  <section class="view" id="v-keberlanjutan">
+    <div class="w sec">
+      <div class="cen">
+        <p class="g" style="font-weight:700;margin:0 0 6px">Komitmen ESG</p>
+        <h1>Pertumbuhan <span class="g">Berkelanjutan</span></h1>
+        <p class="mu">Kami menjalankan operasional penambangan dan pengolahan mineral secara etis dengan menjaga keseimbangan ekosistem dan pemberdayaan masyarakat lokal.</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic"><svg><use href="#leaf"/></svg></div>
+          <h3>Pengolahan Tanpa Bahan Kimia Berbahaya</h3>
+          <p class="mu">Proses penghancuran dan penggilingan basalt dilakukan secara mekanis tanpa zat kimia beracun sehingga aman bagi lingkungan sekitar.</p>
+        </div>
+        <div class="card">
+          <div class="ic" style="background:var(--b)"><svg><use href="#glb"/></svg></div>
+          <h3>Efisiensi Energi &amp; Pengendalian Debu</h3>
+          <p class="mu">Sistem filtrasi debu tertutup (baghouse filter) memastikan kualitas udara tetap bersih dan material halus tertampung optimal.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg><use href="#bolt"/></svg></div>
+          <h3>Reklamasi &amp; Pemberdayaan Lokal</h3>
+          <p class="mu">Program penghijauan lahan pasca-operasi serta kemitraan tenaga kerja dan logistik bersama masyarakat sekitar area operasional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. HALAMAN BERITA (DINAMIS DARI CMS)
+       ======================================================================== -->
+  <section class="view" id="v-berita">
+    <div class="w sec">
+      <div class="cen">
+        <p class="g" style="font-weight:700;margin:0 0 6px">Publikasi &amp; Artikel</p>
+        <h1>Berita &amp; <span class="b">Informasi Terbaru</span></h1>
+        <p class="mu">Perkembangan terbaru seputar operasional, inovasi produk mineral basalt, dan kegiatan PT. Drupadi Wijaya Kusuma.</p>
+      </div>
+      <div class="grid3" id="pub-news-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. HALAMAN KONTAK
+       ======================================================================== -->
+  <section class="view" id="v-kontak">
+    <div class="w sec">
+      <div class="cen">
+        <p class="g" style="font-weight:700;margin:0 0 6px">Terhubung Dengan Kami</p>
+        <h1>Hubungi <span class="b">Tim Kami</span></h1>
+        <p class="mu">Konsultasikan kebutuhan spesifikasi pasir maupun tepung basalt untuk proyek dan industri Anda.</p>
+      </div>
+      <div class="split" style="align-items:start">
+        <div class="card">
+          <h3>Informasi Kantor &amp; Pemasaran</h3>
+          <p class="mu">Tim teknis dan pemasaran kami siap membantu memberikan penawaran harga, sampel uji laboratorium, serta dokumen spesifikasi produk (COA/MSDS).</p>
+          <div style="margin-top:20px;display:grid;gap:14px">
+            <div>
+              <b class="g">Perusahaan</b>
+              <div id="pub-contact-company">PT. Drupadi Wijaya Kusuma</div>
+            </div>
+            <div>
+              <b class="g">Alamat</b>
+              <div id="pub-contact-address">Jl. Industri No. 123, Jakarta, Indonesia</div>
+            </div>
+            <div>
+              <b class="g">Email Resmi</b>
+              <div id="pub-contact-email">info@drupadiwijayakusuma.com</div>
+            </div>
+            <div>
+              <b class="g">Telepon / WhatsApp</b>
+              <div id="pub-contact-phone">+62 21 1234 5678</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Kirim Permintaan / Pesan</h3>
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label for="cName">Nama Lengkap / Perusahaan *</label>
+              <input type="text" id="cName" class="input" required placeholder="Contoh: Budi Santoso - PT Konstruksi Jaya">
+            </div>
+            <div class="form-group">
+              <label for="cEmail">Email / No. WhatsApp *</label>
+              <input type="text" id="cEmail" class="input" required placeholder="budi@perusahaan.co.id / 0812...">
+            </div>
+            <div class="form-group">
+              <label for="cSubject">Kebutuhan Produk</label>
+              <select id="cSubject" class="select">
+                <option value="Tepung Basalt Mesh 325-800">Tepung Basalt Mesh 325-800</option>
+                <option value="Pasir Basalt Industri">Pasir Basalt Industri</option>
+                <option value="Permintaan Sampel & COA">Permintaan Sampel &amp; COA</option>
+                <option value="Kerja Sama & Lainnya">Kerja Sama &amp; Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cMsg">Detail Kebutuhan *</label>
+              <textarea id="cMsg" class="textarea" required placeholder="Tuliskan volume kebutuhan, spesifikasi mesh, atau lokasi pengiriman..."></textarea>
+            </div>
+            <button type="submit" class="btn" style="width:100%">Kirim Pesan Sekarang</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       8. HALAMAN ADMIN CMS DASHBOARD (TERPROTEKSI LOGIN)
+       ======================================================================== -->
+  <section class="view" id="v-admin">
+    <div class="w">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:28px;border-bottom:1px solid var(--ln);padding-bottom:16px">
+        <div>
+          <span class="badge">CMS PANEL AKTIF</span>
+          <h2 style="margin:0">Dashboard Admin <span class="g">Drupadi</span></h2>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#beranda" class="btn o sm">Lihat Website Publik</a>
+          <button type="button" class="btn danger sm" onclick="logoutAdmin()">Keluar (Logout)</button>
+        </div>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Sidebar Tab -->
+        <aside class="admin-sidebar">
+          <button type="button" class="admin-nav-btn active" data-tab="tab-teks" onclick="switchAdminTab('tab-teks', this)">📝 Update Teks &amp; Profil</button>
+          <button type="button" class="admin-nav-btn" data-tab="tab-foto" onclick="switchAdminTab('tab-foto', this)">🖼️ Update Foto / Media</button>
+          <button type="button" class="admin-nav-btn" data-tab="tab-produk" onclick="switchAdminTab('tab-produk', this)">📦 Kelola Produk</button>
+          <button type="button" class="admin-nav-btn" data-tab="tab-berita" onclick="switchAdminTab('tab-berita', this)">📰 Kelola Berita</button>
+          <button type="button" class="admin-nav-btn" data-tab="tab-pesan" onclick="switchAdminTab('tab-pesan', this)">✉️ Pesan Masuk (<span id="inbox-count">0</span>)</button>
+          <button type="button" class="admin-nav-btn" data-tab="tab-pengaturan" onclick="switchAdminTab('tab-pengaturan', this)">⚙️ Pengaturan &amp; Backup</button>
+        </aside>
+
+        <!-- Konten Tab Admin -->
+        <div>
+          <!-- TAB 1: UPDATE TEKS & PROFIL -->
+          <div class="admin-panel active" id="tab-teks">
+            <div class="card">
+              <h3>Update Teks Halaman Beranda, Tentang Kami &amp; Kontak</h3>
+              <p class="mu" style="margin-bottom:20px">Perubahan yang disimpan akan langsung diperbarui ke seluruh halaman website publik.</p>
+
+              <form onsubmit="saveSiteTexts(event)">
+                <h4 class="g" style="border-bottom:1px solid var(--ln);padding-bottom:6px;margin-bottom:14px">1. Hero Beranda</h4>
+                <div class="form-group">
+                  <label>Tagline Atas Hero</label>
+                  <input type="text" id="adm-hero-tag" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label>Subjudul Utama Hero (Tebal)</label>
+                  <input type="text" id="adm-hero-sub" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label>Deskripsi Paragraf Hero</label>
+                  <textarea id="adm-hero-desc" class="textarea" required></textarea>
+                </div>
+
+                <h4 class="g" style="border-bottom:1px solid var(--ln);padding-bottom:6px;margin:22px 0 14px">2. Profil Tentang Kami, Visi &amp; Misi</h4>
+                <div class="form-group">
+                  <label>Deskripsi Tentang Kami (Beranda)</label>
+                  <textarea id="adm-home-about" class="textarea" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Headline Halaman Tentang Kami</label>
+                  <input type="text" id="adm-about-headline" class="input" required>
+                </div>
+                <div class="form-group">
+                  <label>Deskripsi Detail Tentang Kami</label>
+                  <textarea id="adm-about-body" class="textarea" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Kutipan (Quote) Perusahaan</label>
+                  <input type="text" id="adm-about-quote" class="input" required>
+                </div>
+                <div class="split" style="gap:16px">
+                  <div class="form-group">
+                    <label>Visi Kami</label>
+                    <textarea id="adm-visi" class="textarea" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Misi Kami</label>
+                    <textarea id="adm-misi" class="textarea" required></textarea>
+                  </div>
+                </div>
+
+                <h4 class="g" style="border-bottom:1px solid var(--ln);padding-bottom:6px;margin:22px 0 14px">3. Statistik Pencapaian</h4>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+                  <div class="form-group"><label>Business Trust Us</label><input type="text" id="adm-stat-1" class="input" required></div>
+                  <div class="form-group"><label>Projects Done</label><input type="text" id="adm-stat-2" class="input" required></div>
+                  <div class="form-group"><label>Success Rate</label><input type="text" id="adm-stat-3" class="input" required></div>
+                  <div class="form-group"><label>Years Experience</label><input type="text" id="adm-stat-4" class="input" required></div>
+                </div>
+
+                <h4 class="g" style="border-bottom:1px solid var(--ln);padding-bottom:6px;margin:22px 0 14px">4. Informasi Kontak &amp; Footer</h4>
+                <div class="split" style="gap:16px">
+                  <div class="form-group"><label>Alamat Lengkap</label><input type="text" id="adm-address" class="input" required></div>
+                  <div class="form-group"><label>Email Resmi</label><input type="email" id="adm-email" class="input" required></div>
+                </div>
+                <div class="form-group"><label>Nomor Telepon / WhatsApp</label><input type="text" id="adm-phone" class="input" required></div>
+
+                <button type="submit" class="btn">Simpan Semua Perubahan Teks</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 2: UPDATE FOTO / MEDIA -->
+          <div class="admin-panel" id="tab-foto">
+            <div class="card">
+              <h3>Update Foto &amp; Visual Website</h3>
+              <p class="mu" style="margin-bottom:20px">Unggah foto langsung dari komputer/HP (otomatis dikompresi) atau tempelkan URL gambar untuk mengganti visual di halaman publik.</p>
+
+              <div class="list2" id="media-manager-grid"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: KELOLA PRODUK -->
+          <div class="admin-panel" id="tab-produk">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+                <div>
+                  <h3 style="margin:0">Daftar Produk Basalt</h3>
+                  <p class="mu" style="margin:4px 0 0">Tambah, edit spesifikasi, foto, atau hapus produk.</p>
+                </div>
+                <button type="button" class="btn sm" onclick="openProductFormModal()">+ Tambah Produk Baru</button>
+              </div>
+              <div id="admin-products-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: KELOLA BERITA -->
+          <div class="admin-panel" id="tab-berita">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px">
+                <div>
+                  <h3 style="margin:0">Manajemen Berita &amp; Artikel</h3>
+                  <p class="mu" style="margin:4px 0 0">Publikasikan berita terbaru perusahaan lengkap dengan foto thumbnail.</p>
+                </div>
+                <button type="button" class="btn sm" onclick="openNewsFormModal()">+ Tulis Berita Baru</button>
+              </div>
+              <div id="admin-news-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 5: PESAN MASUK -->
+          <div class="admin-panel" id="tab-pesan">
+            <div class="card">
+              <h3>Pesan Masuk dari Formulir Kontak</h3>
+              <p class="mu" style="margin-bottom:18px">Daftar pertanyaan atau permintaan penawaran yang dikirim pengunjung website.</p>
+              <div id="admin-messages-list"></div>
+            </div>
+          </div>
+
+          <!-- TAB 6: PENGATURAN & BACKUP -->
+          <div class="admin-panel" id="tab-pengaturan">
+            <div class="card" style="margin-bottom:20px">
+              <h3>Ganti Password Login Admin</h3>
+              <form onsubmit="changeAdminPassword(event)" style="max-width:420px">
+                <div class="form-group">
+                  <label>Password Baru</label>
+                  <input type="password" id="newAdminPass" class="input" required minlength="5" placeholder="Minimal 5 karakter">
+                </div>
+                <button type="submit" class="btn sm">Perbarui Password</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Backup &amp; Restore Data Website (JSON)</h3>
+              <p class="mu">Unduh seluruh data teks, foto, produk, dan berita dalam format JSON sebagai cadangan, atau pulihkan dari file JSON.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+                <button type="button" class="btn b-btn sm" onclick="exportSiteData()">⬇️ Export Backup JSON</button>
+                <label class="btn o sm" style="cursor:pointer">
+                  ⬆️ Import Backup JSON
+                  <input type="file" accept=".json" style="display:none" onchange="importSiteData(event)">
+                </label>
+                <button type="button" class="btn danger sm" onclick="openResetConfirmModal()">🔄 Reset ke Data Default Awal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==========================================================================
+     FOOTER
+     ========================================================================== -->
+<footer>
+  <div class="fg">
+    <div class="fl">
+      <div class="logo" style="color:#fff;font-size:24px">Drupadi</div>
+      <p style="margin-top:14px;line-height:1.6">Penyedia bahan baku mineral basalt berkualitas tinggi untuk mendukung pertumbuhan industri di Indonesia dan dunia.</p>
+    </div>
+    <div class="fr">
+      <div>
+        <b>Navigasi</b>
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#produk">Produk</a>
+        <a href="#aplikasi">Aplikasi Industri</a>
+        <a href="#keberlanjutan">Keberlanjutan</a>
+        <a href="#berita">Berita</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <div>
+        <b>Produk</b>
+        <a href="#produk">Pasir Basalt</a>
+        <a href="#produk">Tepung Basalt</a>
+        <a href="#produk">Spesifikasi Produk</a>
+        <a href="#aplikasi">Keunggulan</a>
+      </div>
+      <div>
+        <b>Industri</b>
+        <a href="#aplikasi">Konstruksi</a>
+        <a href="#aplikasi">Infrastruktur</a>
+        <a href="#aplikasi">Beton &amp; Precast</a>
+        <a href="#aplikasi">Aspal &amp; Jalan</a>
+        <a href="#aplikasi">Pertanian</a>
+      </div>
+      <div id="kontak-box">
+        <b>Kontak Kami</b>
+        <span>PT. Drupadi Wijaya Kusuma</span>
+        <span id="ft-address">Jl. Industri No. 123</span>
+        <span>Jakarta, Indonesia</span>
+        <span id="ft-email">info@drupadiwijayakusuma.com</span>
+        <span id="ft-phone">+62 21 1234 5678</span>
+      </div>
+    </div>
+  </div>
+  <div class="cp">
+    <span>© 2026 PT. Drupadi Wijaya Kusuma. All rights reserved.</span>
+    <span>Kebijakan Privasi | Syarat &amp; Ketentuan</span>
+  </div>
+</footer>
+
+<!-- ==========================================================================
+     MODALS (LOGIN, FORM PRODUK, FORM BERITA, BACA BERITA, KONFIRMASI RESET)
+     ========================================================================== -->
+
+<!-- 1. Modal Login Admin -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box" style="max-width:420px">
+    <button type="button" class="modal-close" onclick="closeLoginModal()" aria-label="Tutup">×</button>
+    <div style="text-align:center;margin-bottom:20px">
+      <div class="ic" style="margin:0 auto 12px"><svg><use href="#lock"/></svg></div>
+      <h3 style="margin:0 0 4px">Login Admin CMS</h3>
+      <p class="mu" style="font-size:13px;margin:0">Masuk untuk mengelola konten, foto, produk, dan berita website.</p>
+    </div>
+
+
+    <form onsubmit="submitAdminLogin(event)">
+      <div class="form-group">
+        <label for="loginUser">Email Admin</label>
+        <input type="email" id="loginUser" class="input" required placeholder="admin@drupadi.com">
+      </div>
+      <div class="form-group">
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" class="input" required placeholder="Masukkan password">
+      </div>
+      <button type="submit" class="btn" style="width:100%">Masuk ke Dashboard</button>
+    </form>
+  </div>
+</div>
+
+<!-- 2. Modal Form Produk (Tambah/Edit) -->
+<div class="modal-backdrop" id="productModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal('productModal')" aria-label="Tutup">×</button>
+    <h3 id="productModalTitle">Tambah Produk Baru</h3>
+    <form onsubmit="saveProductForm(event)">
+      <input type="hidden" id="prod-id">
+      <div class="form-group">
+        <label>Nama Produk *</label>
+        <input type="text" id="prod-name" class="input" required placeholder="Contoh: Tepung Basalt Mesh 325-800">
+      </div>
+      <div class="split" style="gap:12px">
+        <div class="form-group">
+          <label>Subjudul / Kode Kemasan</label>
+          <input type="text" id="prod-code" class="input" placeholder="Contoh: BASALT FLOUR - 50 KG">
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <input type="text" id="prod-cat" class="input" placeholder="Contoh: Natural Volcanic Mineral Powder">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Deskripsi Singkat</label>
+        <textarea id="prod-desc" class="textarea" placeholder="Penjelasan singkat keunggulan produk..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Daftar Keunggulan (Pisahkan dengan baris baru / Enter) *</label>
+        <textarea id="prod-features" class="textarea" required placeholder="Material mineral alami.&#10;Potensi aplikasi lintas industri.&#10;Mendukung remineralisasi tanah."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Foto Produk (Upload File atau Kosongkan untuk Ilustrasi Kemasan Default)</label>
+        <input type="file" accept="image/*" class="input" onchange="handleFileUploadToInput(event, 'prod-img-url', 'prod-img-preview')">
+        <input type="text" id="prod-img-url" class="input" style="margin-top:8px" placeholder="Atau tempel URL gambar https://..." oninput="document.getElementById('prod-img-preview').src=this.value">
+        <div class="media-preview-box">
+          <img id="prod-img-preview" class="media-preview-img" src="" alt="Pratinjau Foto Produk" onerror="this.style.display='none'" onload="this.style.display='block'">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+        <button type="button" class="btn o sm" onclick="closeModal('productModal')">Batal</button>
+        <button type="submit" class="btn sm">Simpan Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 3. Modal Form Berita (Tambah/Edit) -->
+<div class="modal-backdrop" id="newsModal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal('newsModal')" aria-label="Tutup">×</button>
+    <h3 id="newsModalTitle">Tulis Berita Baru</h3>
+    <form onsubmit="saveNewsForm(event)">
+      <input type="hidden" id="news-id">
+      <div class="form-group">
+        <label>Judul Berita *</label>
+        <input type="text" id="news-title" class="input" required placeholder="Contoh: Ekspansi Kapasitas Produksi Tepung Basalt">
+      </div>
+      <div class="split" style="gap:12px">
+        <div class="form-group">
+          <label>Kategori *</label>
+          <input type="text" id="news-cat" class="input" required placeholder="Contoh: Inovasi / Perusahaan">
+        </div>
+        <div class="form-group">
+          <label>Tanggal Publikasi *</label>
+          <input type="date" id="news-date" class="input" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ringkasan Singkat *</label>
+        <textarea id="news-excerpt" class="textarea" style="min-height:70px" required placeholder="Ringkasan yang tampil di kartu berita..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Isi Berita Lengkap *</label>
+        <textarea id="news-content" class="textarea" style="min-height:140px" required placeholder="Tulis isi lengkap artikel berita di sini..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Foto Thumbnail Berita (Upload File atau URL)</label>
+        <input type="file" accept="image/*" class="input" onchange="handleFileUploadToInput(event, 'news-img-url', 'news-img-preview')">
+        <input type="text" id="news-img-url" class="input" style="margin-top:8px" placeholder="Atau tempel URL gambar https://..." oninput="document.getElementById('news-img-preview').src=this.value">
+        <div class="media-preview-box">
+          <img id="news-img-preview" class="media-preview-img" src="" alt="Pratinjau Berita" onerror="this.style.display='none'" onload="this.style.display='block'">
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+        <button type="button" class="btn o sm" onclick="closeModal('newsModal')">Batal</button>
+        <button type="submit" class="btn sm">Publikasikan Berita</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 4. Modal Baca Detail Berita -->
+<div class="modal-backdrop" id="readNewsModal">
+  <div class="modal-box wide">
+    <button type="button" class="modal-close" onclick="closeModal('readNewsModal')" aria-label="Tutup">×</button>
+    <div id="read-news-content"></div>
+  </div>
+</div>
+
+<!-- 5. Modal Konfirmasi Reset Data (Pengganti confirm()) -->
+<div class="modal-backdrop" id="resetConfirmModal">
+  <div class="modal-box" style="max-width:420px;text-align:center">
+    <h3>Reset Data Website?</h3>
+    <p class="mu">Semua perubahan teks, foto yang diunggah, produk, dan berita akan dikembalikan ke pengaturan default awal.</p>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:20px">
+      <button type="button" class="btn o sm" onclick="closeModal('resetConfirmModal')">Batal</button>
+      <button type="button" class="btn danger sm" onclick="confirmResetData()">Ya, Reset Sekarang</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ==========================================================================
+     JAVASCRIPT CMS ENGINE, ROUTER, STATE & IMAGE COMPRESSION
+     ========================================================================== -->
+<script>
+(function () {
+  const STORAGE_KEY = "drupadi_cms_data_v1";
+  const AUTH_KEY = "drupadi_admin_session_v1";
+
+  // SVG Ilustrasi Default (dipertahankan dari desain asli)
+  const DEFAULT_HERO_SVG = `<svg viewBox="0 0 580 400" preserveAspectRatio="xMidYMid slice"><path d="M0 250l90-60 80 40 100-70 120 80 190-90v250H0z" fill="#7aa17f"/><path d="M110 120l190 40-6 14-190-40z" fill="#555"/><path d="M200 140l190 90-8 14-190-90z" fill="#666"/><path d="M290 160l-6 120M350 190l-6 100M400 220l-6 80" stroke="#444" stroke-width="5"/><path d="M60 400L270 215 400 400z" fill="#2c3331"/><path d="M0 400h580v-30L400 330 270 300 60 350z" fill="#3a4240"/></svg>`;
+
+  // Data Default Awal Website
+  const DEFAULT_DATA = {
+    adminPass: "admin123",
+    texts: {
+      heroTag: "Dari alam, untuk industri",
+      heroSub: "Penyedia bahan baku mineral basalt untuk kebutuhan industri nasional dan global.",
+      heroDesc: "PT. Drupadi Wijaya Kusuma menyediakan pasir dan tepung basalt sebagai bahan baku mineral yang dapat diolah dan dikembangkan oleh berbagai sektor industri menjadi produk bernilai tambah.",
+      homeAbout: "PT. Drupadi Wijaya Kusuma berkomitmen menjadi mitra terpercaya dalam penyediaan bahan baku mineral basalt yang berkualitas tinggi, konsisten, dan berkelanjutan.",
+      aboutHeadline: "Kami Konsultan & Penyedia Material Berdedikasi untuk Kesuksesan Anda",
+      aboutBody: "Kami menyediakan solusi material mineral dan konsultasi strategis untuk membantu bisnis Anda tumbuh, berkembang, dan mencapai hasil yang berkelanjutan.",
+      aboutQuote: "“Kami percaya setiap tantangan adalah peluang untuk bertumbuh, dan setiap strategi yang tepat adalah langkah menuju kesuksesan.”",
+      visi: "Menjadi penyedia material mineral basalt dan konsultan industri terkemuka yang memberikan solusi inovatif dan bernilai tinggi.",
+      misi: "Membantu klien mencapai tujuan industri melalui pasokan bahan baku berkualitas, terukur, dan berkelanjutan.",
+      stat1: "680",
+      stat2: "1.354",
+      stat3: "97%",
+      stat4: "15+",
+      address: "Jl. Industri No. 123, Jakarta, Indonesia",
+      email: "info@drupadiwijayakusuma.com",
+      phone: "+62 21 1234 5678"
+    },
+    media: {
+      heroImg: "",
+      pilar1Img: "",
+      pilar2Img: "",
+      pilar3Img: "",
+      homeAboutImg: "",
+      prodAreaImg: "",
+      aboutSubImg: ""
+    },
+    products: [
+      {
+        id: "prod-1",
+        name: "Tepung Basalt Mesh 325-800",
+        code: "BASALT FLOUR • 50 KG",
+        category: "Natural Volcanic Mineral Powder",
+        desc: "Serbuk mineral basalt vulkanik halus dengan distribusi ukuran partikel presisi (Mesh 325 hingga 800) untuk aplikasi industri konstruksi, komposit, dan pertanian.",
+        features: [
+          "Material mineral alami berkadar silika & oksida logam optimal.",
+          "Potensi aplikasi lintas industri (beton, aspal, komposit).",
+          "Bahan baku pengembangan serat basalt (basalt fiber).",
+          "Mendukung remineralisasi dan kesuburan tanah pertanian."
+        ],
+        image: ""
+      },
+      {
+        id: "prod-2",
+        name: "Pasir Basalt Industri (Basalt Sand)",
+        code: "BASALT AGGREGATE • BULK / JUMBO BAG",
+        category: "High-Density Volcanic Sand",
+        desc: "Pasir basalt dengan kekerasan tinggi dan ketahanan abrasi superior untuk campuran beton mutu tinggi, sandblasting, dan media filtrasi.",
+        features: [
+          "Kekerasan tinggi dan tahan terhadap korosi kimia.",
+          "Daya lekat optimal untuk campuran aspal dan beton precast.",
+          "Bebas kandungan organik dan lumpur."
+        ],
+        image: ""
+      }
+    ],
+    news: [
+      {
+        id: "news-1",
+        title: "Peningkatan Kapasitas Pengolahan Tepung Basalt Mesh 325-800 untuk Sektor Konstruksi Nasional",
+        category: "Operasional & Produksi",
+        date: "2026-03-10",
+        excerpt: "PT. Drupadi Wijaya Kusuma memperluas lini penggilingan mineral basalt guna memenuhi lonjakan permintaan bahan baku beton precast dan infrastruktur hijau.",
+        content: "Jakarta — PT. Drupadi Wijaya Kusuma terus memperkuat komitmennya dalam menyediakan bahan baku mineral berkualitas tinggi bagi industri nasional. Melalui optimalisasi fasilitas pengolahan modern, kapasitas produksi Tepung Basalt Mesh 325-800 kini meningkat secara signifikan dengan standar kontrol kualitas yang ketat.\n\nTepung basalt terbukti mampu meningkatkan kepadatan mikrostruktur beton serta ketahanan terhadap lingkungan agresif, menjadikannya pilihan strategis bagi proyek infrastruktur jangka panjang.",
+        image: ""
+      },
+      {
+        id: "news-2",
+        title: "Potensi Remineralisasi Tanah Menggunakan Serbuk Basalt Alami di Sektor Agrikultur",
+        category: "Inovasi & Keberlanjutan",
+        date: "2026-02-18",
+        excerpt: "Pemanfaatan tepung basalt vulkanik sebagai pembenah tanah alami membantu mengembalikan unsur hara mikro esensial secara berkelanjutan.",
+        content: "Penggunaan pupuk kimia secara terus-menerus sering kali menurunkan kandungan mineral alami tanah. Tepung basalt vulkanik dari PT. Drupadi Wijaya Kusuma hadir sebagai solusi remineralisasi alami yang kaya akan silika, kalsium, magnesium, dan zat besi.\n\nDengan pelepasan nutrisi secara bertahap (slow-release), serbuk basalt membantu meningkatkan ketahanan tanaman terhadap hama serta memperbaiki struktur tanah dalam jangka panjang.",
+        image: ""
+      },
+      {
+        id: "news-3",
+        title: "Kolaborasi Riset Pengembangan Komposit Berbasis Basalt untuk Industri Manufaktur",
+        category: "Kemitraan Industri",
+        date: "2026-01-25",
+        excerpt: "Bersama mitra industri manufaktur, PT. Drupadi Wijaya Kusuma mendorong hilirisasi mineral basalt menjadi komponen teknik tahan panas.",
+        content: "Hilirisasi bahan baku mineral menjadi fokus utama PT. Drupadi Wijaya Kusuma pada tahun ini. Melalui kerja sama pengujian material bersama pelaku industri manufaktur dan otomotif, tepung basalt dimanfaatkan sebagai pengisi fungsional pada komposit polimer dan komponen tahan panas.\n\nLangkah ini diharapkan mengurangi ketergantungan impor bahan pengisi sintetis sekaligus meningkatkan nilai tambah sumber daya alam Indonesia.",
+        image: ""
+      }
+    ],
+    messages: []
+  };
+
+  // State Aplikasi
+  let siteData = loadSiteData();
+  let isLoggedIn = sessionStorage.getItem(AUTH_KEY) === "true";
+
+  function loadSiteData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          ...DEFAULT_DATA,
+          ...parsed,
+          texts: { ...DEFAULT_DATA.texts, ...(parsed.texts || {}) },
+          media: { ...DEFAULT_DATA.media, ...(parsed.media || {}) }
+        };
+      }
+    } catch (e) {
+      console.error("Gagal memuat data dari localStorage:", e);
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function persistSiteData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+    } catch (e) {
+      showToast("Penyimpanan penuh! Gunakan ukuran foto lebih kecil atau URL gambar.", true);
+    }
+  }
+
+  // ==========================================================================
+  // TOAST & MODAL HELPERS
+  // ==========================================================================
+  window.showToast = function (msg, isErr = false) {
+    const el = document.getElementById("toast");
+    el.textContent = (isErr ? "⚠️ " : "✅ ") + msg;
+    el.className = "toast show" + (isErr ? " err" : "");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => {
+      el.classList.remove("show");
+    }, 3200);
+  };
+
+  window.openModal = function (id) {
+    document.getElementById(id).classList.add("open");
+  };
+
+  window.closeModal = function (id) {
+    document.getElementById(id).classList.remove("open");
+  };
+
+  // Tutup modal jika klik area luar
+  document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) {
+        if (backdrop.id === "loginModal") {
+          closeLoginModal();
+        } else {
+          backdrop.classList.remove("open");
+        }
+      }
+    });
+  });
+
+  window.closeLoginModal = function () {
+    closeModal("loginModal");
+    if (location.hash === "#admin" && !isLoggedIn) {
+      history.replaceState(null, "", "#beranda");
+      route();
+    }
+  };
+
+  // ==========================================================================
+  // KOMPRESI GAMBAR OTOMATIS SAAT UPLOAD FILE
+  // ==========================================================================
+  function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = event.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.handleFileUploadToInput = async function (event, targetInputId, previewImgId) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file);
+      document.getElementById(targetInputId).value = dataUrl;
+      if (previewImgId) {
+        const prev = document.getElementById(previewImgId);
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      }
+      showToast("Foto berhasil diproses & siap disimpan.");
+    } catch (err) {
+      showToast("Gagal memproses file gambar.", true);
+    }
+  };
+
+  // ==========================================================================
+  // RENDER KONTEN PUBLIK DARI STATE CMS
+  // ==========================================================================
+  function renderPublicWebsite() {
+    const t = siteData.texts;
+    const m = siteData.media;
+
+    // 1. Teks Beranda, Tentang Kami & Kontak
+    document.getElementById("pub-hero-tag").textContent = t.heroTag;
+    document.getElementById("pub-hero-sub").textContent = t.heroSub;
+    document.getElementById("pub-hero-desc").textContent = t.heroDesc;
+    document.getElementById("pub-home-about-desc").textContent = t.homeAbout;
+
+    document.getElementById("pub-about-intro").textContent = t.homeAbout;
+    document.getElementById("pub-about-headline").textContent = t.aboutHeadline;
+    document.getElementById("pub-about-body").textContent = t.aboutBody;
+    document.getElementById("pub-about-quote").textContent = t.aboutQuote;
+    document.getElementById("pub-visi").textContent = t.visi;
+    document.getElementById("pub-misi").textContent = t.misi;
+
+    document.getElementById("stat-1").textContent = t.stat1;
+    document.getElementById("pub-stat-trust-card").textContent = t.stat1;
+    document.getElementById("stat-2").textContent = t.stat2;
+    document.getElementById("stat-3").textContent = t.stat3;
+    document.getElementById("stat-4").textContent = t.stat4;
+    document.getElementById("pub-exp-title").textContent = t.stat4 + " Tahun Pengalaman";
+
+    document.getElementById("pub-contact-address").textContent = t.address;
+    document.getElementById("pub-contact-email").textContent = t.email;
+    document.getElementById("pub-contact-phone").textContent = t.phone;
+    document.getElementById("ft-address").textContent = t.address;
+    document.getElementById("ft-email").textContent = t.email;
+    document.getElementById("ft-phone").textContent = t.phone;
+
+    // 2. Foto & Media
+    const heroBox = document.getElementById("pub-hero-media");
+    heroBox.innerHTML = m.heroImg
+      ? `<img src="${m.heroImg}" alt="Hero Basalt Drupadi" onerror="this.parentElement.innerHTML='${DEFAULT_HERO_SVG.replace(/'/g, "\\'")}'">`
+      : DEFAULT_HERO_SVG;
+
+    const prodAreaBox = document.getElementById("pub-prod-area-media");
+    prodAreaBox.innerHTML = m.prodAreaImg
+      ? `<img src="${m.prodAreaImg}" alt="Area Produksi Basalt">`
+      : DEFAULT_HERO_SVG;
+
+    setMediaBox("pub-pilar1-media", m.pilar1Img, "Nature's Strength");
+    setMediaBox("pub-pilar2-media", m.pilar2Img, "Industrial Possibilities");
+    setMediaBox("pub-pilar3-media", m.pilar3Img, "Sustainable Growth");
+    setMediaBox("pub-home-about-media", m.homeAboutImg, "Tentang Drupadi");
+    setMediaBox("pub-about-sub-media", m.aboutSubImg, "Operasional Drupadi");
+
+    // 3. Render Produk Dinamis
+    renderPublicProducts();
+
+    // 4. Render Berita Dinamis (Halaman Berita & Preview Beranda)
+    renderPublicNews();
+  }
+
+  function setMediaBox(elId, imgUrl, altText) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (imgUrl) {
+      el.innerHTML = `<img src="${imgUrl}" alt="${altText}" onerror="this.remove()">`;
+    } else {
+      el.innerHTML = "";
+    }
+  }
+
+  function renderPublicProducts() {
+    const container = document.getElementById("pub-products-container");
+    if (!siteData.products.length) {
+      container.innerHTML = `<div class="card cen"><p class="mu">Belum ada produk yang ditambahkan.</p></div>`;
+      return;
+    }
+
+    container.innerHTML = siteData.products.map((p) => {
+      const featuresHtml = (p.features || [])
+        .map((f) => `<li>${escapeHtml(f)}</li>`)
+        .join("");
+
+      const visualHtml = p.image
+        ? `<div class="product-img-box"><img src="${p.image}" alt="${escapeHtml(p.name)}"></div>`
+        : `<div class="bag" role="img" aria-label="Kemasan ${escapeHtml(p.name)}">
+             <div class="logo" style="justify-content:center;font-size:18px">Drupadi</div>
+             <b>${escapeHtml((p.code || "BASALT").split("•")[0])}</b>
+             <em>${escapeHtml(p.category || "Natural Volcanic Mineral")}</em>
+             <i></i>
+             <em>${escapeHtml((p.code || "50 KG").split("•")[1] || "50 KG")}</em>
+           </div>`;
+
+      return `
+        <div class="stage">
+          <div class="split" style="align-items:center">
+            <div>
+              <p class="g" style="font-weight:700;margin:0 0 6px">${escapeHtml(p.category || "Produk Unggulan")}</p>
+              <h2 class="g" style="font-size:28px;margin-bottom:10px">${escapeHtml(p.name)}</h2>
+              ${p.desc ? `<p class="mu" style="margin-bottom:14px">${escapeHtml(p.desc)}</p>` : ""}
+              <ul class="chk">${featuresHtml}</ul>
+              <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+                <a class="btn" href="#kontak">Minta Penawaran</a>
+                <a class="btn o" href="#kontak">Unduh Brosur &amp; COA</a>
+              </p>
+            </div>
+            <div>${visualHtml}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderPublicNews() {
+    const fullGrid = document.getElementById("pub-news-grid");
+    const homeGrid = document.getElementById("home-news-grid");
+
+    if (!siteData.news.length) {
+      const empty = `<div class="card cen" style="grid-column:1/-1"><p class="mu">Belum ada berita yang dipublikasikan.</p></div>`;
+      fullGrid.innerHTML = empty;
+      homeGrid.innerHTML = empty;
+      return;
+    }
+
+    const sortedNews = [...siteData.news].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+    const buildCard = (item) => {
+      const thumbHtml = item.image
+        ? `<img src="${item.image}" alt="${escapeHtml(item.title)}">`
+        : `<div style="width:100%;height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;letter-spacing:0.04em">DRUPADI NEWS</div>`;
+
+      return `
+        <article class="card news-card">
+          <div class="news-thumb">${thumbHtml}</div>
+          <div class="news-body">
+            <div><span class="badge">${escapeHtml(item.category || "Berita")}</span></div>
+            <div class="news-meta">📅 ${formatDateId(item.date)}</div>
+            <h3 style="font-size:17px;margin-bottom:8px">${escapeHtml(item.title)}</h3>
+            <p class="news-excerpt">${escapeHtml(item.excerpt)}</p>
+            <button type="button" class="btn o sm" style="align-self:flex-start" onclick="readNewsArticle('${item.id}')">Baca Selengkapnya →</button>
+          </div>
+        </article>
+      `;
+    };
+
+    fullGrid.innerHTML = sortedNews.map(buildCard).join("");
+    homeGrid.innerHTML = sortedNews.slice(0, 3).map(buildCard).join("");
+  }
+
+  window.readNewsArticle = function (id) {
+    const item = siteData.news.find((n) => n.id === id);
+    if (!item) return;
+    const paragraphs = (item.content || "")
+      .split("\n")
+      .filter((line) => line.trim() !== "")
+      .map((p) => `<p style="margin-bottom:14px;line-height:1.75">${escapeHtml(p)}</p>`)
+      .join("");
+
+    document.getElementById("read-news-content").innerHTML = `
+      <span class="badge">${escapeHtml(item.category || "Berita")}</span>
+      <div class="news-meta" style="margin-bottom:12px">Dipublikasikan pada ${formatDateId(item.date)}</div>
+      <h2 style="margin-bottom:18px">${escapeHtml(item.title)}</h2>
+      ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" style="width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-bottom:20px">` : ""}
+      <div>${paragraphs}</div>
+    `;
+    openModal("readNewsModal");
+  };
+
+  // ==========================================================================
+  // KONTAK FORM SUBMISSION
+  // ==========================================================================
+  window.submitContactForm = function (e) {
+    e.preventDefault();
+    const msgObj = {
+      id: "msg-" + Date.now(),
+      name: document.getElementById("cName").value.trim(),
+      email: document.getElementById("cEmail").value.trim(),
+      subject: document.getElementById("cSubject").value,
+      message: document.getElementById("cMsg").value.trim(),
+      date: new Date().toLocaleString("id-ID")
+    };
+    siteData.messages.unshift(msgObj);
+    persistSiteData();
+    e.target.reset();
+    showToast("Terima kasih! Pesan Anda telah terkirim ke tim PT. Drupadi Wijaya Kusuma.");
+    if (isLoggedIn) renderAdminDashboard();
+  };
+
+  // ==========================================================================
+  // ADMIN AUTHENTICATION & DASHBOARD RENDERING
+  // ==========================================================================
+  function updateAdminHeaderState() {
+    const topBar = document.getElementById("adminTopBar");
+    if (topBar) {
+      topBar.classList.toggle("active", isLoggedIn);
+    }
+  }
+
+  window.submitAdminLogin = function (e) {
+    e.preventDefault();
+    const u = document.getElementById("loginUser").value.trim().toLowerCase();
+    const p = document.getElementById("loginPass").value;
+
+    if (u === "admin@drupadi.com" && p === siteData.adminPass) {
+      isLoggedIn = true;
+      sessionStorage.setItem(AUTH_KEY, "true");
+      closeModal("loginModal");
+      e.target.reset();
+      updateAdminHeaderState();
+      if (location.hash !== "#admin") {
+        location.hash = "#admin";
+      } else {
+        route();
+      }
+      showToast("Login berhasil! Selamat datang di Dashboard CMS.");
+    } else {
+      showToast("Email atau password admin salah!", true);
+    }
+  };
+
+  window.logoutAdmin = function () {
+    isLoggedIn = false;
+    sessionStorage.removeItem(AUTH_KEY);
+    updateAdminHeaderState();
+    location.hash = "#beranda";
+    showToast("Anda telah keluar dari sesi Admin.");
+  };
+
+  window.switchAdminTab = function (tabId, btnEl) {
+    document.querySelectorAll(".admin-panel").forEach((p) => p.classList.remove("active"));
+    document.querySelectorAll(".admin-nav-btn").forEach((b) => b.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btnEl.classList.add("active");
+  };
+
+  function renderAdminDashboard() {
+    if (!isLoggedIn) return;
+    const t = siteData.texts;
+
+    // Populate Form Teks
+    document.getElementById("adm-hero-tag").value = t.heroTag;
+    document.getElementById("adm-hero-sub").value = t.heroSub;
+    document.getElementById("adm-hero-desc").value = t.heroDesc;
+    document.getElementById("adm-home-about").value = t.homeAbout;
+    document.getElementById("adm-about-headline").value = t.aboutHeadline;
+    document.getElementById("adm-about-body").value = t.aboutBody;
+    document.getElementById("adm-about-quote").value = t.aboutQuote;
+    document.getElementById("adm-visi").value = t.visi;
+    document.getElementById("adm-misi").value = t.misi;
+    document.getElementById("adm-stat-1").value = t.stat1;
+    document.getElementById("adm-stat-2").value = t.stat2;
+    document.getElementById("adm-stat-3").value = t.stat3;
+    document.getElementById("adm-stat-4").value = t.stat4;
+    document.getElementById("adm-address").value = t.address;
+    document.getElementById("adm-email").value = t.email;
+    document.getElementById("adm-phone").value = t.phone;
+
+    // Render Media Manager
+    renderAdminMediaManager();
+
+    // Render Produk Admin
+    renderAdminProductsList();
+
+    // Render Berita Admin
+    renderAdminNewsList();
+
+    // Render Pesan Masuk
+    renderAdminMessagesList();
+  }
+
+  // --- Admin Tab 1: Simpan Teks ---
+  window.saveSiteTexts = function (e) {
+    e.preventDefault();
+    siteData.texts = {
+      heroTag: document.getElementById("adm-hero-tag").value.trim(),
+      heroSub: document.getElementById("adm-hero-sub").value.trim(),
+      heroDesc: document.getElementById("adm-hero-desc").value.trim(),
+      homeAbout: document.getElementById("adm-home-about").value.trim(),
+      aboutHeadline: document.getElementById("adm-about-headline").value.trim(),
+      aboutBody: document.getElementById("adm-about-body").value.trim(),
+      aboutQuote: document.getElementById("adm-about-quote").value.trim(),
+      visi: document.getElementById("adm-visi").value.trim(),
+      misi: document.getElementById("adm-misi").value.trim(),
+      stat1: document.getElementById("adm-stat-1").value.trim(),
+      stat2: document.getElementById("adm-stat-2").value.trim(),
+      stat3: document.getElementById("adm-stat-3").value.trim(),
+      stat4: document.getElementById("adm-stat-4").value.trim(),
+      address: document.getElementById("adm-address").value.trim(),
+      email: document.getElementById("adm-email").value.trim(),
+      phone: document.getElementById("adm-phone").value.trim()
+    };
+    persistSiteData();
+    renderPublicWebsite();
+    showToast("Teks & profil website berhasil diperbarui!");
+  };
+
+  // --- Admin Tab 2: Update Foto / Media ---
+  const MEDIA_SLOTS = [
+    { key: "heroImg", label: "1. Foto Utama Hero (Beranda)" },
+    { key: "pilar1Img", label: "2. Foto Pilar 1 (Nature's Strength)" },
+    { key: "pilar2Img", label: "3. Foto Pilar 2 (Industrial Possibilities)" },
+    { key: "pilar3Img", label: "4. Foto Pilar 3 (Sustainable Growth)" },
+    { key: "homeAboutImg", label: "5. Foto Tentang Kami (Beranda)" },
+    { key: "prodAreaImg", label: "6. Foto Area Produksi (Halaman Tentang Kami)" },
+    { key: "aboutSubImg", label: "7. Foto Tambahan Profil (Halaman Tentang Kami)" }
+  ];
+
+  function renderAdminMediaManager() {
+    const grid = document.getElementById("media-manager-grid");
+    grid.innerHTML = MEDIA_SLOTS.map((slot) => {
+      const currentVal = siteData.media[slot.key] || "";
+      return `
+        <div class="card" style="display:block;padding:18px">
+          <h4 style="margin:0 0 10px;font-size:15px">${slot.label}</h4>
+          <input type="file" accept="image/*" class="input" onchange="updateMediaSlotFromFile(event, '${slot.key}')">
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <input type="text" id="media-url-${slot.key}" class="input" value="${escapeHtml(currentVal)}" placeholder="Atau tempel URL gambar https://...">
+            <button type="button" class="btn sm" onclick="updateMediaSlotFromUrl('${slot.key}')">Simpan</button>
+          </div>
+          <div class="media-preview-box">
+            ${currentVal
+              ? `<img src="${currentVal}" class="media-preview-img" alt="${slot.label}">
+                 <button type="button" class="btn danger sm" style="margin-top:8px;width:100%" onclick="clearMediaSlot('${slot.key}')">Hapus Foto (Gunakan Default)</button>`
+              : `<div style="height:90px;display:grid;place-items:center;color:var(--mu);font-size:12.5px">Menggunakan Ilustrasi / Gradien Default</div>`
+            }
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.updateMediaSlotFromFile = async function (event, key) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file, 1100, 0.8);
+      siteData.media[key] = dataUrl;
+      persistSiteData();
+      renderPublicWebsite();
+      renderAdminMediaManager();
+      showToast("Foto berhasil diunggah & diterapkan ke website!");
+    } catch (e) {
+      showToast("Gagal memproses gambar.", true);
+    }
+  };
+
+  window.updateMediaSlotFromUrl = function (key) {
+    const val = document.getElementById("media-url-" + key).value.trim();
+    siteData.media[key] = val;
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminMediaManager();
+    showToast("URL gambar berhasil disimpan!");
+  };
+
+  window.clearMediaSlot = function (key) {
+    siteData.media[key] = "";
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminMediaManager();
+    showToast("Foto dikembalikan ke tampilan default.");
+  };
+
+  // --- Admin Tab 3: CRUD Produk ---
+  function renderAdminProductsList() {
+    const list = document.getElementById("admin-products-list");
+    if (!siteData.products.length) {
+      list.innerHTML = `<p class="mu">Belum ada produk. Klik "+ Tambah Produk Baru".</p>`;
+      return;
+    }
+    list.innerHTML = siteData.products.map((p) => `
+      <div class="admin-item-row">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:220px">
+          ${p.image
+            ? `<img src="${p.image}" class="admin-item-thumb" alt="${escapeHtml(p.name)}">`
+            : `<div class="admin-item-thumb" style="display:grid;place-items:center;font-weight:800;font-size:11px;color:var(--g)">BASALT</div>`
+          }
+          <div>
+            <b style="font-size:15px">${escapeHtml(p.name)}</b>
+            <div class="mu" style="font-size:12.5px">${escapeHtml(p.code || "")} • ${(p.features || []).length} keunggulan</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn o sm" onclick="openProductFormModal('${p.id}')">Edit</button>
+          <button type="button" class="btn danger sm" onclick="deleteProduct('${p.id}')">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.openProductFormModal = function (id = null) {
+    const prev = document.getElementById("prod-img-preview");
+    if (id) {
+      const p = siteData.products.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("productModalTitle").textContent = "Edit Produk";
+      document.getElementById("prod-id").value = p.id;
+      document.getElementById("prod-name").value = p.name;
+      document.getElementById("prod-code").value = p.code || "";
+      document.getElementById("prod-cat").value = p.category || "";
+      document.getElementById("prod-desc").value = p.desc || "";
+      document.getElementById("prod-features").value = (p.features || []).join("\n");
+      document.getElementById("prod-img-url").value = p.image || "";
+      prev.src = p.image || "";
+      prev.style.display = p.image ? "block" : "none";
+    } else {
+      document.getElementById("productModalTitle").textContent = "Tambah Produk Baru";
+      document.getElementById("prod-id").value = "";
+      document.getElementById("prod-name").value = "";
+      document.getElementById("prod-code").value = "";
+      document.getElementById("prod-cat").value = "";
+      document.getElementById("prod-desc").value = "";
+      document.getElementById("prod-features").value = "";
+      document.getElementById("prod-img-url").value = "";
+      prev.src = "";
+      prev.style.display = "none";
+    }
+    openModal("productModal");
+  };
+
+  window.saveProductForm = function (e) {
+    e.preventDefault();
+    const id = document.getElementById("prod-id").value;
+    const obj = {
+      id: id || "prod-" + Date.now(),
+      name: document.getElementById("prod-name").value.trim(),
+      code: document.getElementById("prod-code").value.trim(),
+      category: document.getElementById("prod-cat").value.trim(),
+      desc: document.getElementById("prod-desc").value.trim(),
+      features: document.getElementById("prod-features").value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
+      image: document.getElementById("prod-img-url").value.trim()
+    };
+
+    if (id) {
+      const idx = siteData.products.findIndex((item) => item.id === id);
+      if (idx > -1) siteData.products[idx] = obj;
+    } else {
+      siteData.products.push(obj);
+    }
+
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminProductsList();
+    closeModal("productModal");
+    showToast("Data produk berhasil disimpan!");
+  };
+
+  window.deleteProduct = function (id) {
+    siteData.products = siteData.products.filter((item) => item.id !== id);
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminProductsList();
+    showToast("Produk telah dihapus.");
+  };
+
+  // --- Admin Tab 4: CRUD Berita ---
+  function renderAdminNewsList() {
+    const list = document.getElementById("admin-news-list");
+    if (!siteData.news.length) {
+      list.innerHTML = `<p class="mu">Belum ada berita. Klik "+ Tulis Berita Baru".</p>`;
+      return;
+    }
+    list.innerHTML = siteData.news.map((n) => `
+      <div class="admin-item-row">
+        <div style="display:flex;align-items:center;gap:14px;flex:1;min-width:220px">
+          ${n.image
+            ? `<img src="${n.image}" class="admin-item-thumb" alt="${escapeHtml(n.title)}">`
+            : `<div class="admin-item-thumb" style="display:grid;place-items:center;font-weight:800;font-size:11px;color:var(--b)">NEWS</div>`
+          }
+          <div>
+            <b style="font-size:15px">${escapeHtml(n.title)}</b>
+            <div class="mu" style="font-size:12.5px">${escapeHtml(n.category)} • ${formatDateId(n.date)}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn o sm" onclick="openNewsFormModal('${n.id}')">Edit</button>
+          <button type="button" class="btn danger sm" onclick="deleteNews('${n.id}')">Hapus</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.openNewsFormModal = function (id = null) {
+    const prev = document.getElementById("news-img-preview");
+    if (id) {
+      const n = siteData.news.find((item) => item.id === id);
+      if (!n) return;
+      document.getElementById("newsModalTitle").textContent = "Edit Artikel Berita";
+      document.getElementById("news-id").value = n.id;
+      document.getElementById("news-title").value = n.title;
+      document.getElementById("news-cat").value = n.category || "";
+      document.getElementById("news-date").value = n.date || "";
+      document.getElementById("news-excerpt").value = n.excerpt || "";
+      document.getElementById("news-content").value = n.content || "";
+      document.getElementById("news-img-url").value = n.image || "";
+      prev.src = n.image || "";
+      prev.style.display = n.image ? "block" : "none";
+    } else {
+      document.getElementById("newsModalTitle").textContent = "Tulis Berita Baru";
+      document.getElementById("news-id").value = "";
+      document.getElementById("news-title").value = "";
+      document.getElementById("news-cat").value = "Berita Perusahaan";
+      document.getElementById("news-date").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("news-excerpt").value = "";
+      document.getElementById("news-content").value = "";
+      document.getElementById("news-img-url").value = "";
+      prev.src = "";
+      prev.style.display = "none";
+    }
+    openModal("newsModal");
+  };
+
+  window.saveNewsForm = function (e) {
+    e.preventDefault();
+    const id = document.getElementById("news-id").value;
+    const obj = {
+      id: id || "news-" + Date.now(),
+      title: document.getElementById("news-title").value.trim(),
+      category: document.getElementById("news-cat").value.trim(),
+      date: document.getElementById("news-date").value,
+      excerpt: document.getElementById("news-excerpt").value.trim(),
+      content: document.getElementById("news-content").value.trim(),
+      image: document.getElementById("news-img-url").value.trim()
+    };
+
+    if (id) {
+      const idx = siteData.news.findIndex((item) => item.id === id);
+      if (idx > -1) siteData.news[idx] = obj;
+    } else {
+      siteData.news.unshift(obj);
+    }
+
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminNewsList();
+    closeModal("newsModal");
+    showToast("Berita berhasil dipublikasikan!");
+  };
+
+  window.deleteNews = function (id) {
+    siteData.news = siteData.news.filter((item) => item.id !== id);
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminNewsList();
+    showToast("Berita telah dihapus.");
+  };
+
+  // --- Admin Tab 5: Pesan Masuk ---
+  function renderAdminMessagesList() {
+    document.getElementById("inbox-count").textContent = siteData.messages.length;
+    const box = document.getElementById("admin-messages-list");
+    if (!siteData.messages.length) {
+      box.innerHTML = `<p class="mu">Belum ada pesan masuk dari pengunjung.</p>`;
+      return;
+    }
+    box.innerHTML = siteData.messages.map((m) => `
+      <div class="card" style="margin-bottom:12px;padding:16px">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <b>${escapeHtml(m.name)} <span class="badge" style="margin-left:6px">${escapeHtml(m.subject)}</span></b>
+          <span class="mu" style="font-size:12px">${escapeHtml(m.date)}</span>
+        </div>
+        <div style="font-size:13px;color:var(--b);margin:4px 0 8px">Kontak: ${escapeHtml(m.email)}</div>
+        <p style="margin:0;font-size:14px">${escapeHtml(m.message)}</p>
+      </div>
+    `).join("");
+  }
+
+  // --- Admin Tab 6: Pengaturan, Password & Backup ---
+  window.changeAdminPassword = function (e) {
+    e.preventDefault();
+    const newPass = document.getElementById("newAdminPass").value;
+    siteData.adminPass = newPass;
+    persistSiteData();
+    e.target.reset();
+    showToast("Password admin berhasil diperbarui!");
+  };
+
+  window.exportSiteData = function () {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(siteData, null, 2));
+    const a = document.createElement("a");
+    a.setAttribute("href", dataStr);
+    a.setAttribute("download", "backup-drupadi-cms-" + new Date().toISOString().slice(0, 10) + ".json");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast("File backup JSON berhasil diunduh.");
+  };
+
+  window.importSiteData = function (event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (!imported.texts || !imported.products) throw new Error("Format tidak valid");
+        siteData = { ...DEFAULT_DATA, ...imported };
+        persistSiteData();
+        renderPublicWebsite();
+        renderAdminDashboard();
+        showToast("Data website berhasil dipulihkan dari file JSON!");
+      } catch (err) {
+        showToast("File JSON tidak valid atau rusak.", true);
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  window.openResetConfirmModal = function () {
+    openModal("resetConfirmModal");
+  };
+
+  window.confirmResetData = function () {
+    siteData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    persistSiteData();
+    renderPublicWebsite();
+    renderAdminDashboard();
+    closeModal("resetConfirmModal");
+    showToast("Seluruh data dikembalikan ke pengaturan default awal.");
+  };
+
+  // ==========================================================================
+  // ROUTER HALAMAN & TEMA GELAP/TERANG
+  // ==========================================================================
+  function route() {
+    let h = (location.hash || "#beranda").slice(1);
+    const validPages = ["beranda", "tentang", "produk", "aplikasi", "keberlanjutan", "berita", "kontak", "admin"];
+
+    if (h === "admin" && !isLoggedIn) {
+      openModal("loginModal");
+      setTimeout(() => {
+        const inputEl = document.getElementById("loginUser");
+        if (inputEl) inputEl.focus();
+      }, 100);
+      h = "beranda";
+    }
+
+    const activeView = validPages.includes(h) ? h : "beranda";
+
+    document.querySelectorAll(".view").forEach((sec) => {
+      sec.classList.toggle("on", sec.id === "v-" + activeView);
+    });
+
+    document.querySelectorAll("#nav a").forEach((a) => {
+      a.classList.toggle("on", a.dataset.v === activeView);
+    });
+
+    if (activeView === "admin" && isLoggedIn) {
+      renderAdminDashboard();
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  // Toggle Dark / Light Mode
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const root = document.documentElement;
+    const current = root.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+  });
+
+  // Utility Helpers
+  function escapeHtml(str) {
+    if (!str) return "";
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatDateId(dateStr) {
+    if (!dateStr) return "";
+    try {
+      const d = new Date(dateStr + "T00:00:00");
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    } catch (e) {
+      return dateStr;
+    }
+  }
+
+  // Inisialisasi Awal
+  window.addEventListener("hashchange", route);
+  updateAdminHeaderState();
+  renderPublicWebsite();
+  route();
+})();
+</script>
+</body>
+</html>
